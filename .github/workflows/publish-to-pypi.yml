@@ -5,22 +5,25 @@ on:
     types: [published]
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   build_sdist:
-    name: Build sdist & wheel
+    name: Build distributions
     runs-on: ubuntu-latest
     steps:
       - name: Checkout sources
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: prefix-dev/setup-pixi@v0.10.0
+      - uses: prefix-dev/setup-pixi@v0.11.2
         with:
-          environments: dev
+          environments: default
       - name: Build sdist and wheel
-        run: pixi run -e dev python -m build
+        run: pixi run -e default python -m build
       - name: Upload distributions
-        uses: actions/upload-artifact@v6
+        uses: actions/upload-artifact@v7
         with:
           name: distributions
           path: dist/
@@ -44,7 +47,7 @@ jobs:
 
   #   steps:
   #     - name: Checkout sources
-  #       uses: actions/checkout@v6
+  #       uses: actions/checkout@v7
 
   #     - name: Install Python
   #       uses: actions/setup-python@v6
@@ -63,7 +66,7 @@ jobs:
   #         CIBW_ENVIRONMENT: "PIP_ONLY_BINARY=numpy"
 
   #     - name: Upload artifacts
-  #       uses: actions/upload-artifact@v6
+  #       uses: actions/upload-artifact@v7
   #       with:
   #         name: wheels-for-${{ matrix.os }}-${{ matrix.arch }}
   #         path: ./wheelhouse/*.whl
@@ -77,7 +80,7 @@ jobs:
     permissions:
       id-token: write
     steps:
-      - uses: actions/download-artifact@v6
+      - uses: actions/download-artifact@v8
         with:
           name: distributions
           path: dist/
