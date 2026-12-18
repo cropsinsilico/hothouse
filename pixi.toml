@@ -57,7 +57,7 @@ docs = {
   description = "Build the documentation",
 }
 doctest = {
-  cmd = "sphinx-build -b doctest docs docs/_build/doctest",
+  cmd = "sphinx-build -b doctest docs/source docs/_build/doctest",
   description = "Run the documentation doctests",
 }
 

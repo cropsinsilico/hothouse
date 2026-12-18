@@ -55,7 +55,7 @@ jobs:
       - name: Build docs
         run: pixi run -e docs docs
       - name: Run the doc tests
-        run: pixi run -e ${{ matrix.environment }} doctest
+        run: pixi run -e docs doctest
 
   all_tests_passed:
     runs-on: ubuntu-latest

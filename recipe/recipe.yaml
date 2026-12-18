@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   version: "0.1.0"
-  python_min: "3.10"
+  python_min: "3.11"
 
 package:
   name: hothouse
@@ -25,20 +25,21 @@ requirements:
     - pip
     - setuptools
     - setuptools_scm
-    - wheel
   run:
     - python >=${{ python_min }}
     - Click
-    # - embreex >=4.0.0
+    - embreex >=4.0.0
     - pooch >=0.3.1
     - plyfile >=0.7
-    - matplotlib
+    - matplotlib-base
     - numpy
     - traitlets >=4.3.3
     - traittypes >=0.2.1
     - pvlib >=0.7.2
+    - pytables
     - pythreejs >=2.2.0
-    # - pywavefront
+    - pywavefront
+    - tzdata
 
 tests:
   - python:
